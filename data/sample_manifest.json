@@ -1,0 +1,169 @@
+{
+  "purpose": "Schema and execution examples; not the full benchmark",
+  "selection": "One participant (P10), six scenarios per lap and basic format; original train membership preserved; no validation/test subset",
+  "metadata": "Source paths and nonessential provenance removed; tensors unchanged",
+  "samples": [
+    {
+      "file": "data/multimodal/processed_final_lap1/5hz/train/P10_S1_normal_WZ1_s0000.pt",
+      "group": "processed_final_lap1",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S1",
+      "work_zone": "WZ1",
+      "bytes": 609409
+    },
+    {
+      "file": "data/multimodal/processed_final_lap1/5hz/train/P10_S2_noWarning_WZ2_s0000.pt",
+      "group": "processed_final_lap1",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S2",
+      "work_zone": "WZ2",
+      "bytes": 609554
+    },
+    {
+      "file": "data/multimodal/processed_final_lap1/5hz/train/P10_S3_rainy_WZ3_s0000.pt",
+      "group": "processed_final_lap1",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S3",
+      "work_zone": "WZ3",
+      "bytes": 609382
+    },
+    {
+      "file": "data/multimodal/processed_final_lap1/5hz/train/P10_S4_curve_WZ1_s0000.pt",
+      "group": "processed_final_lap1",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S4",
+      "work_zone": "WZ1",
+      "bytes": 609382
+    },
+    {
+      "file": "data/multimodal/processed_final_lap1/5hz/train/P10_S5_nighttime_WZ2_s0000.pt",
+      "group": "processed_final_lap1",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S5",
+      "work_zone": "WZ2",
+      "bytes": 609554
+    },
+    {
+      "file": "data/multimodal/processed_final_lap1/5hz/train/P10_S6_truck_WZ3_s0000.pt",
+      "group": "processed_final_lap1",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S6",
+      "work_zone": "WZ3",
+      "bytes": 609382
+    },
+    {
+      "file": "data/multimodal/processed_final_lap2/5hz/train/P10_S1_normal_WZ2_s0000.pt",
+      "group": "processed_final_lap2",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S1",
+      "work_zone": "WZ2",
+      "bytes": 609409
+    },
+    {
+      "file": "data/multimodal/processed_final_lap2/5hz/train/P10_S2_noWarning_WZ3_s0000.pt",
+      "group": "processed_final_lap2",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S2",
+      "work_zone": "WZ3",
+      "bytes": 609554
+    },
+    {
+      "file": "data/multimodal/processed_final_lap2/5hz/train/P10_S3_rainy_WZ1_s0000.pt",
+      "group": "processed_final_lap2",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S3",
+      "work_zone": "WZ1",
+      "bytes": 609382
+    },
+    {
+      "file": "data/multimodal/processed_final_lap2/5hz/train/P10_S4_curve_WZ2_s0000.pt",
+      "group": "processed_final_lap2",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S4",
+      "work_zone": "WZ2",
+      "bytes": 609382
+    },
+    {
+      "file": "data/multimodal/processed_final_lap2/5hz/train/P10_S5_nighttime_WZ3_s0000.pt",
+      "group": "processed_final_lap2",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S5",
+      "work_zone": "WZ3",
+      "bytes": 609554
+    },
+    {
+      "file": "data/multimodal/processed_final_lap2/5hz/train/P10_S6_truck_WZ1_s0000.pt",
+      "group": "processed_final_lap2",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S6",
+      "work_zone": "WZ1",
+      "bytes": 609382
+    },
+    {
+      "file": "data/basic/5hz/train/P10_S1_normal_WZ1_s0000.pt",
+      "group": "basic",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S1",
+      "work_zone": "WZ1",
+      "bytes": 12060
+    },
+    {
+      "file": "data/basic/5hz/train/P10_S2_noWarning_WZ2_s0000.pt",
+      "group": "basic",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S2",
+      "work_zone": "WZ2",
+      "bytes": 12151
+    },
+    {
+      "file": "data/basic/5hz/train/P10_S3_rainy_WZ3_s0000.pt",
+      "group": "basic",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S3",
+      "work_zone": "WZ3",
+      "bytes": 12051
+    },
+    {
+      "file": "data/basic/5hz/train/P10_S4_curve_WZ1_s0000.pt",
+      "group": "basic",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S4",
+      "work_zone": "WZ1",
+      "bytes": 12051
+    },
+    {
+      "file": "data/basic/5hz/train/P10_S5_nighttime_WZ2_s0000.pt",
+      "group": "basic",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S5",
+      "work_zone": "WZ2",
+      "bytes": 12151
+    },
+    {
+      "file": "data/basic/5hz/train/P10_S6_truck_WZ3_s0000.pt",
+      "group": "basic",
+      "split": "train",
+      "participant": "P10",
+      "scenario": "S6",
+      "work_zone": "WZ3",
+      "bytes": 12051
+    }
+  ]
+}

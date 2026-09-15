@@ -1,0 +1,59 @@
+{
+  "matrix_for_routeformer": [
+    [
+      0.18106684571266807,
+      -0.032603487178501235,
+      145.3998264667071
+    ],
+    [
+      0.0016186849377210638,
+      0.1754974280858527,
+      98.25909595587913
+    ],
+    [
+      -2.892121394674034e-06,
+      -9.859198050837166e-05,
+      1.0
+    ]
+  ],
+  "matrix_exported_ui_to_front": [
+    [
+      0.9053342285633403,
+      -0.16301743589250617,
+      145.3998264667071
+    ],
+    [
+      0.008093424688605319,
+      0.8774871404292635,
+      98.25909595587913
+    ],
+    [
+      -1.4460606973370171e-05,
+      -0.0004929599025418583,
+      1.0
+    ]
+  ],
+  "convention": "[x_front,y_front,1]^T ~ H @ [x_raw_gaze,y_raw_gaze,1]^T",
+  "driving_ui_size": [
+    384,
+    216
+  ],
+  "raw_gaze_source_size": [
+    1920,
+    1080
+  ],
+  "camera_front_size": [
+    640,
+    360
+  ],
+  "synchronized_pairs_used": 50,
+  "candidate_matches": 1389,
+  "ransac_inliers": 566,
+  "inlier_ratio": 0.40748740100791936,
+  "inlier_error_px": {
+    "median": 1.691086769104004,
+    "p90": 2.7178620100021362,
+    "mean": 1.6438302993774414
+  },
+  "note": "Fixed empirical approximation; camera parallax can cause depth-dependent residual error."
+}

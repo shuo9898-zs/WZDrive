@@ -1,0 +1,108 @@
+{
+  "schema_version": "2.0",
+  "session_id": "P10__S1_normal__lap1",
+  "participant": "P10",
+  "scenario": "S1_normal",
+  "lap": "lap1",
+  "primary_key": "pt_file",
+  "time_unit": "unix_microseconds",
+  "fps": 5,
+  "window_definition": {
+    "observation_steps": 10,
+    "observation_duration_s": 1.8,
+    "future_steps": 25,
+    "future_duration_s": 5.0,
+    "prediction_safe_vlm_span": "observation"
+  },
+  "materialized_intervals": [
+    {
+      "start_us": 1765553663530000,
+      "end_us": 1765553665330000
+    }
+  ],
+  "data": {
+    "modalities": {
+      "segmentation": {
+        "path": "segmentation/",
+        "status": "available",
+        "file_count": 36
+      },
+      "driving_ui": {
+        "path": "driving_ui/",
+        "status": "available",
+        "file_count": 15
+      },
+      "merged_ui": {
+        "path": "merged_ui/",
+        "status": "available",
+        "file_count": 18
+      },
+      "gaze_raw": {
+        "path": "gaze_raw/gaze_data.csv",
+        "status": "available",
+        "row_count": 18
+      },
+      "camera_front": {
+        "path": "camera_front/",
+        "status": "available",
+        "file_count": 17
+      },
+      "camera_left": {
+        "path": "camera_left/",
+        "status": "available",
+        "file_count": 17
+      },
+      "camera_right": {
+        "path": "camera_right/",
+        "status": "available",
+        "file_count": 17
+      }
+    },
+    "vehicle_data": {
+      "path": "vehicle_data.csv",
+      "row_count": 15
+    },
+    "merged_ui_log": {
+      "path": "merged_ui/merge_log.txt",
+      "status": "available",
+      "row_count": 18
+    }
+  },
+  "windows": {
+    "P10_S1_normal_WZ1_s0000.pt": {
+      "window_id": "lap1__P10_S1_normal_WZ1_s0000",
+      "group_key": "P10__S1_normal__WZ1__lap1",
+      "workzone": 1,
+      "sample_idx": 0,
+      "split": "train",
+      "pt_stem": "P10_S1_normal_WZ1_s0000",
+      "pt_relative_path": "processed_final_lap1/5hz/train/P10_S1_normal_WZ1_s0000.pt",
+      "anchor_us": 1765553665330000,
+      "observation": {
+        "start_us": 1765553663530000,
+        "end_us": 1765553665330000
+      },
+      "future": {
+        "start_us": 1765553665530000,
+        "end_us": 1765553670330000
+      },
+      "full": {
+        "start_us": 1765553663530000,
+        "end_us": 1765553670330000
+      }
+    }
+  },
+  "annotations": {},
+  "annotation_format": {
+    "storage": "annotations[pt_file] is a list of annotation records",
+    "recommended_fields": [
+      "annotation_id",
+      "model",
+      "prompt_version",
+      "created_at",
+      "status",
+      "input_assets",
+      "result"
+    ]
+  }
+}

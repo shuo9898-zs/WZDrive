@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.0",
+  "dataset_name": "wz_multimodal_data",
+  "generated_at_utc": "2026-08-03T23:08:23+00:00",
+  "primary_leaf_index": "pt_windows.json",
+  "participant_count": 1,
+  "session_count": 1,
+  "window_count": 1,
+  "annotation_count": 0,
+  "sessions": {
+    "P10__S1_normal__lap1": {
+      "participant": "P10",
+      "scenario": "S1_normal",
+      "lap": "lap1",
+      "index_path": "P10/S1_normal/lap1/pt_windows.json",
+      "human_mapping_path": "P10/S1_normal/lap1/time_windows.csv",
+      "window_count": 1,
+      "annotation_count": 0
+    }
+  }
+}

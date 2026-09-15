@@ -1,0 +1,2 @@
+window_id,group_key,lap,participant,scenario,workzone,sample_idx,split,pt_file,pt_stem,pt_relative_path,anchor_us,observation_start_us,observation_end_us,future_start_us,future_end_us,full_start_us,full_end_us
+lap1__P10_S1_normal_WZ1_s0000,P10__S1_normal__WZ1__lap1,lap1,P10,S1_normal,1,0,train,P10_S1_normal_WZ1_s0000.pt,P10_S1_normal_WZ1_s0000,processed_final_lap1/5hz/train/P10_S1_normal_WZ1_s0000.pt,1765553665330000,1765553663530000,1765553665330000,1765553665530000,1765553670330000,1765553663530000,1765553670330000

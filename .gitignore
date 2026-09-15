@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+**/checkpoints/
+**/outputs/
+**/output/
+**/logs/
+**/reports/
+*.log
+*.zip
+# The reviewed data/ sample files are intentionally NOT ignored.

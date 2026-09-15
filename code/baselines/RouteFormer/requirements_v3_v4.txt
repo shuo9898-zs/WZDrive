@@ -1,0 +1,6 @@
+# Install CUDA PyTorch separately first; see V3_V4_TWO_PC_SETUP_CN.md.
+numpy==1.26.4
+lightning==2.4.0
+timm==0.9.16
+torchcache==0.5.2
+opencv-python-headless==4.11.0.86
