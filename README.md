@@ -1,60 +1,58 @@
 # WZDrive
 
-Code and a small data subset for ego-trajectory prediction in roadway work zones.
+WZDrive predicts ego-vehicle trajectories in roadway work zones using multimodal data from a human-in-the-loop driving simulator. It observes **2 seconds** of driving history and predicts **5 seconds** of future motion at **5 Hz**.
 
-## Contents
+[Paper](https://arxiv.org/abs/2610.12747) · [Project page](https://shuo9898-zs.github.io/wzdrive/) · [Dataset on Hugging Face](https://huggingface.co/datasets/shuoz/WZDrive) · [Checkpoints on Hugging Face](https://huggingface.co/shuoz/WZDrive-checkpoints) · [Agent skill](.agents/skills/wzdrive/SKILL.md)
 
-- `code/ours`: six-stage WZDrive training through AnchorCal. The internal Python package name remains `wztarf` for compatibility.
-- `code/baselines`: GRU, LSTM, Transformer, MM-GRU, CV/physics and published work-zone baseline adapters.
-- `data/multimodal`: 12 processed examples from one participant (P10), covering six scenarios in each of two laps and all three work-zone types.
-- `data/basic`: 6 legacy-format 5 Hz examples from the same participant for the basic predictors.
-- `data/sample_manifest.json`: exact sample selection and sizes.
-- `data/wz_multimodal_data/P10/S1_normal/lap1`: original-format media and CSV subset for `P10_S1_normal_WZ1_s0000.pt`, preserving original filenames, timestamps, columns, folder layout and index schema.
+[![WZDrive preview showing an instrumented driving-simulator scene in a roadway work zone](docs/images/wzdrive-preview.jpg)](https://huggingface.co/datasets/shuoz/WZDrive#video-preview)
 
-This subset demonstrates data structure and execution. It is **not the complete training/evaluation dataset** and cannot reproduce full-dataset paper metrics. No pretrained checkpoint, complete image collection or demo video is included.
+## Get started
 
-All samples retain their original training-set membership. No validation or test samples are included; do not split this single participant across training and testing to report benchmark results.
-
-## Quick check
-
-Use Python 3.10+:
+Run the CPU smoke test with Python 3.10 or later in a Python environment with PyTorch support.
 
 ```bash
+git clone https://github.com/shuo9898-zs/WZDrive.git
+cd WZDrive
 python -m pip install -e ./code/ours
 python smoke_test.py
 ```
 
-The check loads a processed example and verifies that the AnchorCal-enabled model outputs six trajectories with 25 two-dimensional positions each. It uses random weights, so it is not an accuracy evaluation.
+The smoke test uses a bundled training example and random weights. A successful run reports a finite prediction of shape `[1, 6, 25, 2]`.
 
-## Full training
+| I want to… | Start here |
+| --- | --- |
+| Browse the 11-second video, six example views, or scene metadata | [Dataset preview](https://huggingface.co/datasets/shuoz/WZDrive#video-preview) |
+| Restore the full training, validation, and test tensors | [Reproduction guide](docs/REPRODUCIBILITY.md#restore-the-processed-data) |
+| Find a paper checkpoint and its dependencies | [Baseline guide](docs/BASELINES.md) · [Checkpoint index](https://huggingface.co/shuoz/WZDrive-checkpoints/blob/main/INDEX.json) |
+| Let a coding agent download, verify, or run WZDrive | [WZDrive `SKILL.md`](.agents/skills/wzdrive/SKILL.md) · [Docker quick start](https://huggingface.co/datasets/shuoz/WZDrive/blob/main/tools/docker/README.md) |
 
-The included training chain is:
+## Dataset and weights
 
-`Phase A → Phase B → ProgressFix → HeadOnly → Direct-K6 → AnchorCal`
+The full dataset has **26,892 trajectory windows** across train, validation, and test. It includes front, left, right, and rear camera streams, segmentation, merged driving UI, gaze, telemetry, and processed tensors. The GitHub samples comprise 12 multimodal tensors, 6 basic-format tensors, and one observation window of media and CSVs. All bundled samples belong to the training split for one participant.
 
-For full training, provide the complete processed dataset under:
+| Front camera | Rear camera |
+| :---: | :---: |
+| ![Front camera showing the simulated street ahead](docs/images/front.png) | ![Rear camera showing the simulated street behind the vehicle](docs/images/back.png) |
+| **Color segmentation** | **Merged driving UI with gaze overlay** |
+| ![Semantic segmentation of the same intersection](docs/images/segmentation_color.png) | ![Driving interface with a gaze marker and rear-view inset](docs/images/merged_ui.jpg) |
 
-```text
-/path/to/data/multimodal/processed_final_lap1/5hz/{train,val,test}/
-/path/to/data/multimodal/processed_final_lap2/5hz/{train,val,test}/
-```
+The four example images come from the same observation window. [Preview provenance](https://huggingface.co/datasets/shuoz/WZDrive/blob/main/preview/preview_manifest.json)
 
-Then run:
+The Hugging Face model repository provides **14 confirmed checkpoints** for the paper's Tables 1 and 2 and **3 separately labeled WZDrive AnchorCal candidates**. The model card records the match status of each row and the required dependencies. [Checkpoint card](https://huggingface.co/shuoz/WZDrive-checkpoints)
 
-```bash
-python run.py train --data-root /path/to/data --run-id wzdrive_run --device cuda
-```
+## Repository layout
 
-`run.py verify-data` checks full-dataset counts and therefore is not intended for the bundled small subset. Use `smoke_test.py` for the subset.
+| Path | Contents |
+| --- | --- |
+| [`code/ours/`](code/ours/) | WZDrive implementation and six-stage training through AnchorCal, under the Python package name `wztarf` |
+| [`code/baselines/`](code/baselines/) | Baseline implementations and work-zone adapters |
+| [`data/`](data/) | Small training-only subset and its [sample manifest](data/sample_manifest.json) |
+| [`run.py`](run.py) and [`smoke_test.py`](smoke_test.py) | Training, evaluation, dataset validation, and local smoke test |
+| [`docs/`](docs/) | Reproduction steps, baseline guide, and preview images |
+| [`.agents/skills/wzdrive/SKILL.md`](.agents/skills/wzdrive/SKILL.md) | Executable workflows for coding agents |
 
-## Baseline data requirements
+## Citation and attribution
 
-Ours, MM-GRU and the DeMo/Forecast-MAE/LAFormer/MTR/PGP/QCNet work-zone adapters read the shared multimodal `.pt` format. Basic predictors use `data/basic`. RouteFormer additionally requires aligned images and `pt_windows.json`. The original-format media subset covers only `P10_S1_normal_WZ1_s0000.pt` in lap1; use only that sample when testing media loading, or supply the full media tree for the other PT files. The media root is `data/wz_multimodal_data`.
+Shuo Zhang, Aman Sunesh, Semiha Ergan, and Kaan Ozbay. *Trajectory Prediction for Autonomous Driving in Road Construction Zones Using Human-in-the-Loop Driving Data*. 2026. [arXiv:2610.12747](https://arxiv.org/abs/2610.12747)
 
-The media subset contains the observation window (-1.8 to 0 seconds relative to the prediction anchor), including front/left/right cameras, color/raw segmentation, driving UI, merged UI, gaze and vehicle CSV rows. The first merge-log row references a UI frame before the window that is already absent from the source collection; that original reference is preserved, not fabricated. Future trajectory labels remain in the PT sample; future images are not included. Original absolute recording timestamps are retained for loader compatibility. Index counts are updated to describe this subset.
-
-## Attribution and release status
-
-Retain the included upstream licenses and citations. The supplied DeMo and Forecast-MAE copies lack a license file; confirm redistribution terms before publishing those directories. This package does not grant additional rights to third-party code or participant data.
-
-Source-path metadata and internal handoff documents were removed from this copy. Numerical tensors were preserved. This is a local upload candidate; final consent/permissions and anonymous-link checks are still required before public sharing.
+Keep the included upstream licenses and citations with their respective components. The bundled DeMo and Forecast-MAE copies ship without standalone license files. Third-party code and participant data remain subject to their respective terms.
